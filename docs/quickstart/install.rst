@@ -102,7 +102,6 @@ You are now ready to get started using `ligo.skymap`.
           *  `sphinx-argparse <https://sphinx-argparse.readthedocs.org/>`_ ≥ 0.3.0
           *  `sphinx-astropy <https://github.com/astropy/sphinx-astropy>`_
           *  `sphinxcontrib-mermaid <https://github.com/mgaitan/sphinxcontrib-mermaid>`_ ≥ 0.7.1
-          *  `tomli <https://github.com/hukkin/tomli>`_ ≥ 1.1.0
 
 Optional LALSimulation Data
 ---------------------------

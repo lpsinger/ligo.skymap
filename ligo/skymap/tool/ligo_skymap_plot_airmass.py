@@ -111,8 +111,10 @@ def main(args=None):
         moc,
         plot,  # noqa: F401
     )
-    from ..extern.numpy.quantile import percentile
     from ..io import fits
+    from ..postprocess.util import (
+        interp_greedy_credible_levels,
+    )
 
     if opts.site is None:
         if opts.site_longitude is None or opts.site_latitude is None:
@@ -161,17 +163,16 @@ def main(args=None):
     levels = np.arange(90, 0, -10)
     nlevels = len(levels)
     percentiles = np.concatenate((50 - 0.5 * levels, 50 + 0.5 * levels))
+    quantiles = 0.01 * percentiles
 
-    airmass = np.column_stack(
-        [
-            percentile(
-                condition_secz(coords.transform_to(observer.altaz(t)).secz),
-                percentiles,
-                weights=prob,
-            )
-            for t in tqdm(times)
-        ]
-    )
+    def credible_levels(t):
+        airmass = condition_secz(coords.transform_to(observer.altaz(t)).secz)
+        i = np.argsort(airmass)
+        cls = np.cumsum(prob[i])
+        airmass = airmass[i]
+        return interp_greedy_credible_levels(quantiles, cls, airmass)
+
+    airmass = np.column_stack([credible_levels(t) for t in tqdm(times)])
 
     cmap = ScalarMappable(Normalize(0, 100), plt.get_cmap())
     for level, lo, hi in zip(levels, airmass[:nlevels], airmass[nlevels:]):

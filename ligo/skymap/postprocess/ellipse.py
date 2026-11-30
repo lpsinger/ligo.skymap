@@ -22,7 +22,6 @@ from astropy import units as u
 from astropy.wcs import WCS
 
 from .. import moc
-from ..extern.numpy.quantile import quantile
 
 __all__ = ("find_ellipse",)
 
@@ -336,8 +335,14 @@ def find_ellipse(prob, cl=90, projection="ARC", nest=False):
         nest = True
 
     # Find median a posteriori sky position.
-    xyz0 = [quantile(x, 0.5, weights=prob) for x in hp.pix2vec(nside, ipix, nest=nest)]
-    (ra,), (dec,) = hp.vec2ang(np.asarray(xyz0), lonlat=True)
+    xyz0 = np.quantile(
+        hp.pix2vec(nside, ipix, nest=nest),
+        0.5,
+        weights=prob,
+        method="inverted_cdf",
+        axis=1,
+    )
+    (ra,), (dec,) = hp.vec2ang(np.reshape(xyz0, (1, 3)), lonlat=True)
 
     # Construct WCS with the specified projection
     # and centered on mean direction.

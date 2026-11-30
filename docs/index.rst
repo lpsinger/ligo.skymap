@@ -195,7 +195,6 @@ Licenses
 
    licenses/LICENSE
    licenses/CHEALPIX_LICENSE
-   licenses/NUMPY_LICENSE
    licenses/PTEMCEE_LICENSE
    licenses/TEMPLATE_LICENCE
 

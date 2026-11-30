@@ -24,6 +24,9 @@ Changelog
   The early cancellation introduced in version 2.1.0 had lots of bugs and
   corner cases, and fixing them could comporomise performance.
 
+- Remove external, vendored code from a Numpy PR that will not be merged
+  (https://github.com/numpy/numpy/pull/9211).
+
 2.5.4 (2026-06-06)
 ==================
 

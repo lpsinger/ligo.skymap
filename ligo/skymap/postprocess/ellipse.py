@@ -324,7 +324,7 @@ def find_ellipse(prob, cl=90, projection="ARC", nest=False):
     except (IndexError, KeyError, ValueError):
         npix = len(prob)
         nside = ah.npix_to_nside(npix)
-        ipix = range(npix)
+        ipix = np.arange(npix)
         area = ah.nside_to_pixel_area(nside).to_value(u.deg**2)
     else:
         order, ipix = moc.uniq2nest(prob["UNIQ"])

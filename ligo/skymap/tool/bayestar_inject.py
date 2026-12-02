@@ -31,16 +31,9 @@ cutoff that is piecewise constant in the masses and spins.
 from argparse import FileType
 from functools import partial
 
-from astropy import cosmology
-
-try:
-    from astropy.cosmology._src.utils import vectorize_redshift_method
-except ModuleNotFoundError:
-    # astropy.cosmology._utils was renamed to astropy.cosmology._src.utils in
-    # https://github.com/astropy/astropy/pull/17543
-    from astropy.cosmology._utils import vectorize_redshift_method
 import numpy as np
-from astropy import units
+from astropy import cosmology, units
+from astropy.cosmology._src.utils import vectorize_redshift_method
 from astropy.units import dimensionless_unscaled
 from scipy.integrate import fixed_quad, quad
 from scipy.interpolate import interp1d

@@ -229,7 +229,11 @@ intersphinx_mapping.update(
     {
         "celery": ("https://docs.celeryq.dev/en/stable/", None),
         "gracedb": ("https://gracedb.ligo.org/documentation/", None),
-        "gsl": ("https://www.gnu.org/software/gsl/doc/html/", None),
+        # Vendored: gnu.org rate-limits/blocks automated fetches.
+        "gsl": (
+            "https://www.gnu.org/software/gsl/doc/html/",
+            "_intersphinx/gsl_objects.inv",
+        ),
         "gwcelery": ("https://gwcelery.readthedocs.io/en/latest/", None),
         "gwpy": ("https://gwpy.readthedocs.io/en/stable/", None),
         "igwn-ligolw": ("https://igwn-ligolw.readthedocs.io/en/latest/", None),

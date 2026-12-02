@@ -311,10 +311,12 @@ def find_ellipse(prob, cl=90, projection="ARC", nest=False):
     **Example 5**
 
     You can ask for other credible levels:
+
     >>> print(*find_ellipse(prob, cl=50))  # doctest: +FLOAT_CMP
     0.0 0.0 37.05420765328508 19.168955020016 9.217477126726351 2182.5580135410632
 
     Or even for multiple credible levels:
+
     >>> print(*find_ellipse(prob, cl=[50, 90]))  # doctest: +FLOAT_CMP
     0.0 0.0 [37.05420765 64.77564486] [19.16895502 33.50986302] 9.217477126726351 [2182.55801354 6372.42573159]
     """

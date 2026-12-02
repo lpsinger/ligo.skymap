@@ -69,6 +69,7 @@ The :meth:`read_sky_map` function accepts several optional keyword arguments
 that you can use to populate `standard or conventional FITS header keys`_:
 
 .. _`standard or conventional FITS header keys`: https://fits.gsfc.nasa.gov/fits_dictionary.html
+
 """
 
 import itertools

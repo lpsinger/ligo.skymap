@@ -27,6 +27,9 @@ Changelog
 - Remove external, vendored code from a Numpy PR that will not be merged
   (https://github.com/numpy/numpy/pull/9211).
 
+- Switch the URLs for the ``resolution="mid"`` and ``resolution="high"``
+  variants of the ``blackmarble`` function. They were backwards.
+
 2.5.4 (2026-06-06)
 ==================
 

@@ -195,7 +195,7 @@ def blackmarble(t, resolution="low"):
         ax.imshow(reproject_interp_rgb(blackmarble(obstime), ax.header))
 
     """
-    variants = {"low": "3600x1800", "high": "13500x6750", "mid": "54000x27000"}
+    variants = {"low": "3600x1800", "mid": "13500x6750", "high": "54000x27000"}
 
     url = (
         "http://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/"

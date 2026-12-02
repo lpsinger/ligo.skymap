@@ -234,7 +234,7 @@ intersphinx_mapping.update(
         "gwpy": ("https://gwpy.readthedocs.io/en/stable/", None),
         "igwn-ligolw": ("https://igwn-ligolw.readthedocs.io/en/latest/", None),
         "pytest": ("https://docs.pytest.org/en/latest/", None),
-        "reproject": ("https://reproject.readthedocs.io/en/stable/", None),
+        "reproject": ("https://docs.astropy.org/projects/reproject/en/stable/", None),
     }
 )
 

@@ -30,6 +30,9 @@ Changelog
 - Switch the URLs for the ``resolution="mid"`` and ``resolution="high"``
   variants of the ``blackmarble`` function. They were backwards.
 
+- Fix the URLs for the ``blackmarble`` and ``bluemarble`` functions to track
+  across NASA's web modernization.
+
 2.5.4 (2026-06-06)
 ==================
 

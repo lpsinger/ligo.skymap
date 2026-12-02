@@ -100,7 +100,8 @@ def bluemarble(t, resolution="low"):
     Retrieve, cache, and return the NASA/NOAO/NPP "Blue Marble" image showing
     landforms and oceans.
 
-    See https://visibleearth.nasa.gov/view.php?id=74117.
+    See
+    https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/.
 
     Parameters
     ----------
@@ -134,8 +135,8 @@ def bluemarble(t, resolution="low"):
     variants = {"low": "5400x2700", "high": "21600x10800"}
 
     url = (
-        "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74117/"
-        f"world.200408.3x{variants[resolution]}.png"
+        "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/"
+        f"bmng/bmng-base/august/world.200408.3x{variants[resolution]}_geo.tif"
     )
     img = big_imread(download_file(url, cache=True))
     height, width, ndim = img.shape
@@ -164,7 +165,7 @@ def blackmarble(t, resolution="low"):
     """Get the "Black Marble" image.
 
     Get the NASA/NOAO/NPP image showing city lights, at the sidereal time given
-    by t. See https://visibleearth.nasa.gov/view.php?id=79765.
+    by t. See https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/.
 
     Parameters
     ----------
@@ -197,10 +198,19 @@ def blackmarble(t, resolution="low"):
     """
     variants = {"low": "3600x1800", "mid": "13500x6750", "high": "54000x27000"}
 
-    url = (
-        "http://eoimages.gsfc.nasa.gov/images/imagerecords/79000/79765/"
-        f"dnb_land_ocean_ice.2012.{variants[resolution]}_geo.tif"
-    )
+    # FIXME: Variants spread across two different data sets for some reason
+    if variants[resolution] == "54000x27000":
+        url = (
+            "https://assets.science.nasa.gov/content/dam/science/cds/svs/"
+            "a030000/a030000/a030028/"
+            f"dnb_land_ocean_ice.2012.{variants[resolution]}_geo.tif"
+        )
+    else:
+        url = (
+            "https://assets.science.nasa.gov/content/dam/science/esd/eo/"
+            "images/imagerecords/79000/79765/"
+            f"dnb_land_ocean_ice.2012.{variants[resolution]}_geo.tif"
+        )
     img = big_imread(download_file(url, cache=True))
     height, width, ndim = img.shape
     gmst_deg = Time(t).sidereal_time("mean", "greenwich").deg

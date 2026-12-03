@@ -18,7 +18,7 @@ function section_end () {
 }
 
 section_start "clone" "Cloning benchmark repo"
-git clone https://git.ligo.org/leo-singer/ligo-skymap-benchmark.git
+git clone --depth=1 https://git.ligo.org/leo-singer/ligo-skymap-benchmark.git
 section_end "clone"
 
 section_start "venv" "Creating Python virtual environment"
@@ -58,7 +58,7 @@ popd
 section_end "advisor"
 
 section_start "perf" "Profiling with perf"
-git clone https://github.com/brendangregg/FlameGraph
+git clone --depth=1 https://github.com/brendangregg/FlameGraph
 pushd ligo-skymap-benchmark
 perf record -g -- ./benchmark.py
 perf script | ../FlameGraph/stackcollapse-perf.pl > out.perf-folded
